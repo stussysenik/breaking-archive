@@ -1,0 +1,13 @@
+node_modules
+dist
+.turbo
+.expo
+.expo-shared
+*.tsbuildinfo
+apps/api/data/*.db
+apps/api/data/*.db-*
+apps/web/uno.css
+apps/web/tamagui.generated.css
+.env
+.env.local
+.DS_Store

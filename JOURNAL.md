@@ -20,3 +20,14 @@ append-only. one dated entry per decision. supersession is a new entry.
 - visual review found two defects, both fixed in the same mock: mobile header squeezed the nav into a two-row layout with a scrollable tab strip, and the years numeral counted the calendar (37) instead of the data set (36)
 - inspect mode confirmed: clicking a region writes role, contents and invariant into the live inspector
 - no production code created; expo/turborepo/drizzle/turso/uno/tamagui/hono scaffold still awaits owner review of this mock
+
+## 2026-11-27 — slice 0: contract, data, db, api
+
+- owner approved expo build with web/native working and frontend/backend decoupling as the focus
+- architecture: `apps/web` imports only `@breaking/contract` (typed HTTP client + zod schemas), `@breaking/design` (tokens) and tamagui; it never imports `apps/api`, drizzle, libsql or `@breaking/db`. api imports no expo or UI code. a boundary script will enforce this.
+- local db is `file:./data/breaking.db`, remote is turso via `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`; same drizzle schema and libsql client for both
+- tables created with idempotent DDL at boot instead of drizzle-kit migrations; this keeps slice 0 lean, and is the one deliberate deviation from a migration-led workflow
+- seed is 108 sourced records, down from the mock's 110: two placeholder `—` winner rows were dropped rather than invent a name
+- port 8787 was owned by an unrelated bun process, so api uses 8797; no other process was killed
+- verified: all seven routes over HTTP, filter, valid post 201, invalid post 400, and four node:test cases pass
+- typecheck green across contract, data, db and api
