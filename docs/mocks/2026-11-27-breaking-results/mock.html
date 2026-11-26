@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en" data-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>breaking archive — mock</title>
+<style>
+:root{
+  --s0:0;--s1:2px;--s2:4px;--s3:8px;--s4:12px;--s5:16px;--s6:24px;--s7:32px;--s8:48px;--s9:64px;--s10:96px;
+  --t-micro:11px;--t-caption:12px;--t-label:13px;--t-body:15px;--t-title:17px;--t-heading:22px;--t-statement:26px;--t-numeral:56px;
+  --r0:0;--r1:2px;--r2:4px;--r3:8px;--r4:12px;--r5:20px;--rfull:999px;
+  --header:52px;--row:60px;--control:44px;--column:560px;--gutter:24px;
+  --d-fast:120ms;--d-base:200ms;--d-slow:320ms;
+}
+[data-appearance="light"]{
+  --n1:#fcfcfc;--n2:#f6f6f6;--n3:#f0f0f0;--n4:#e8e8e8;--n5:#dedede;--n6:#c9c9c9;--n7:#a8a8a8;--n8:#7f7f7f;--n9:#5c5c5c;--n10:#3d3d3d;--n11:#2a2a2a;--n12:#1c1c1c;
+  --canvas:var(--n1);--surface:var(--n2);--text:var(--n12);--text-muted:var(--n8);--text-subtle:var(--n7);--border:var(--n4);--border-strong:var(--n6);--inverse:var(--n12);--on-inverse:var(--n1);--focus:var(--n12);--wash:var(--n2);
+}
+[data-appearance="dark"]{
+  --n1:#000000;--n2:#0a0a0a;--n3:#121212;--n4:#1a1a1a;--n5:#262626;--n6:#333333;--n7:#4d4d4d;--n8:#737373;--n9:#a3a3a3;--n10:#c9c9c9;--n11:#e0e0e0;--n12:#f2f2f2;
+  --canvas:var(--n1);--surface:var(--n2);--text:var(--n12);--text-muted:var(--n9);--text-subtle:var(--n8);--border:var(--n5);--border-strong:var(--n7);--inverse:var(--n12);--on-inverse:var(--n1);--focus:var(--n12);--wash:var(--n2);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--canvas);color:var(--text)}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:var(--t-body);line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.micro{font-size:var(--t-micro)}
+.caption{font-size:var(--t-caption)}
+.label{font-size:var(--t-label)}
+.muted{color:var(--text-muted)}
+.subtle{color:var(--text-subtle)}
+.lower{text-transform:lowercase}
+.hair{border:0;border-top:1px solid var(--border);margin:0}
+.hair-strong{border:0;border-top:1px solid var(--border-strong);margin:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.app{min-height:100vh;display:flex;flex-direction:column}
+
+/* header */
+header{height:var(--header);min-height:var(--header);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:var(--s6);padding:0 var(--gutter);position:sticky;top:0;background:var(--canvas);z-index:20}
+.brand{font-size:var(--t-title);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand span{font-weight:400;color:var(--text-muted)}
+nav{display:flex;gap:var(--s1);align-items:center;flex:1}
+.nav-btn{height:var(--control);padding:0 var(--s4);background:none;border:1px solid transparent;border-radius:var(--r1);font-size:var(--t-label)}
+.nav-btn:hover{background:var(--wash)}
+.nav-btn[aria-current="page"]{border-color:var(--border-strong)}
+.head-tools{display:flex;gap:var(--s1);align-items:center}
+.tool{height:var(--control);min-width:var(--control);padding:0 var(--s3);background:none;border:1px solid var(--border);border-radius:var(--r1);font-size:var(--t-label)}
+.tool:hover{background:var(--wash)}
+.tool[aria-pressed="true"]{background:var(--inverse);color:var(--on-inverse);border-color:var(--inverse)}
+
+main{flex:1;padding:var(--s9) var(--gutter) var(--s10)}
+.view{display:none;max-width:1180px;margin:0 auto}
+.view.on{display:block}
+.prose{max-width:var(--column)}
+
+/* overview */
+.numeral-row{display:flex;gap:var(--s10);align-items:flex-end;padding-bottom:var(--s8);border-bottom:1px solid var(--border-strong)}
+.stat-num{font-size:var(--t-numeral);line-height:.95;font-weight:500;letter-spacing:-.028em}
+.stat-label{font-size:var(--t-label);color:var(--text-muted);margin-top:var(--s3)}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8);padding-top:var(--s8)}
+h2{font-size:var(--t-heading);font-weight:600;letter-spacing:-.015em;margin:0 0 var(--s4)}
+h3{font-size:var(--t-title);font-weight:600;margin:0 0 var(--s2)}
+.list{margin:0;padding:0;list-style:none}
+.row{height:var(--row);display:flex;align-items:center;gap:var(--s4);border-bottom:1px solid var(--border);padding:0 var(--s2)}
+.row:last-child{border-bottom:0}
+.row-main{flex:1;min-width:0}
+.row-title{font-size:var(--t-body)}
+.row-meta{font-size:var(--t-micro);color:var(--text-muted);margin-top:2px}
+.row-side{font-size:var(--t-caption);color:var(--text-muted);white-space:nowrap}
+.bar-track{height:var(--s1);width:120px;background:var(--border)}
+.bar-fill{height:100%;background:var(--text)}
+.stack{display:flex;align-items:center;gap:var(--s3)}
+.dot{width:var(--s2);height:var(--s2);background:var(--text-subtle)}
+
+/* filters */
+.filters{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;padding:var(--s4) 0;border-bottom:1px solid var(--border-strong)}
+.field{height:var(--control);display:flex;align-items:center;gap:var(--s2)}
+.field input,.field select{height:var(--control);border:1px solid var(--border);border-radius:var(--r1);background:var(--canvas);padding:0 var(--s3);min-width:120px;font-size:var(--t-label)}
+.field input[type="search"]{min-width:220px}
+.field input:focus,.field select:focus{outline:2px solid var(--focus);outline-offset:1px}
+.count{margin-left:auto;font-size:var(--t-caption);color:var(--text-muted)}
+.matrix{width:100%;border-collapse:collapse;table-layout:fixed}
+.matrix th{text-align:left;font-size:var(--t-micro);font-weight:500;color:var(--text-muted);padding:var(--s3) var(--s2);border-bottom:1px solid var(--border-strong)}
+.matrix td{padding:0 var(--s2);height:var(--row);border-bottom:1px solid var(--border);font-size:var(--t-label);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.matrix tr[data-id]{cursor:pointer}
+.matrix tr[data-id]:hover td{background:var(--wash)}
+.matrix .y{font-variant-numeric:tabular-nums;width:56px}
+.matrix .ev{width:160px}
+.matrix .cat{width:84px}
+.matrix .src{width:110px}
+.linkish{border:0;background:none;padding:0;font-size:var(--t-label);text-decoration:underline;text-underline-offset:2px}
+.tag{display:inline-block;border:1px solid var(--border-strong);border-radius:var(--r1);padding:0 var(--s2);font-size:var(--t-micro);color:var(--text-muted)}
+
+/* detail */
+.back{border:0;background:none;padding:0;font-size:var(--t-label);text-decoration:underline;text-underline-offset:2px;margin-bottom:var(--s6)}
+.detail-head{display:flex;gap:var(--s10);align-items:flex-end;border-bottom:1px solid var(--border-strong);padding-bottom:var(--s6)}
+.detail-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:var(--s8);padding-top:var(--s6)}
+.media-row{height:var(--row);display:flex;gap:var(--s3);align-items:center;border-bottom:1px solid var(--border)}
+.play{width:var(--control);height:var(--control);min-width:var(--control);border:1px solid var(--border-strong);border-radius:var(--r1);background:none;font-size:var(--t-caption)}
+.play:hover{background:var(--wash)}
+.player{border:1px solid var(--border-strong);padding:var(--s4);margin-bottom:var(--s4);font-size:var(--t-caption);color:var(--text-muted);background:var(--surface)}
+
+/* timeline */
+.rail{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--border-strong);padding-bottom:var(--s4)}
+.year{width:52px;min-width:52px;text-align:center;font-size:var(--t-micro);font-variant-numeric:tabular-nums;color:var(--text-subtle);padding-top:var(--s6);position:relative}
+.year::before{content:"";position:absolute;top:0;left:50%;height:var(--s3);border-left:1px solid var(--border-strong)}
+.year.mark{color:var(--text)}
+.year.mark::before{height:var(--s5);border-left:2px solid var(--text)}
+.event-line{display:flex;gap:var(--s4);align-items:baseline;height:var(--row);border-bottom:1px solid var(--border)}
+.event-line .name{width:200px;min-width:200px;font-size:var(--t-body)}
+.event-line .years{color:var(--text-muted);font-size:var(--t-caption);font-variant-numeric:tabular-nums}
+
+/* contribute */
+.form{max-width:var(--column)}
+.form-row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:var(--s4);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--border)}
+.form-row label{font-size:var(--t-label);color:var(--text-muted)}
+.form-row input{height:var(--control);border:1px solid var(--border);border-radius:var(--r1);background:var(--canvas);padding:0 var(--s3);font-size:var(--t-label)}
+.actions{display:flex;gap:var(--s2);padding-top:var(--s5)}
+.btn{height:var(--control);padding:0 var(--s5);border:1px solid var(--border-strong);border-radius:var(--r1);background:none;font-size:var(--t-label)}
+.btn-solid{background:var(--inverse);color:var(--on-inverse);border-color:var(--inverse)}
+.btn:hover{background:var(--wash)}
+.btn-solid:hover{opacity:.86}
+
+/* wireframe inspector */
+body.inspect [data-region]{outline:1px dashed var(--text-subtle);outline-offset:2px;position:relative}
+body.inspect [data-region]::after{content:attr(data-role);position:absolute;top:-1px;left:0;transform:translateY(-100%);font-size:var(--t-micro);color:var(--text-muted);background:var(--canvas);padding:0 var(--s1);white-space:nowrap;pointer-events:none;z-index:5}
+#inspector{display:none;position:fixed;right:var(--gutter);bottom:var(--gutter);width:320px;border:1px solid var(--border-strong);background:var(--canvas);padding:var(--s4);z-index:30;font-size:var(--t-caption)}
+body.inspect #inspector{display:block}
+#inspector dt{color:var(--text-muted);font-size:var(--t-micro);margin-top:var(--s3)}
+#inspector dd{margin:0 0 var(--s2)}
+.note{font-size:var(--t-caption);color:var(--text-muted);padding:var(--s4) 0}
+@media (max-width:760px){
+  header{flex-wrap:wrap;height:auto;min-height:var(--header);padding:0 var(--s4) var(--s1);gap:var(--s2);row-gap:0}
+  .brand{flex:1;white-space:nowrap}
+  .head-tools{order:2}
+  nav{order:3;flex:1 0 100%;height:var(--control);overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  .nav-btn{padding:0 var(--s3);white-space:nowrap}
+  main{padding:var(--s8) var(--s4)}
+  .numeral-row{gap:var(--s6)}
+  .two-col,.detail-body{grid-template-columns:1fr}
+  .field input[type="search"]{min-width:140px}
+  .matrix .ev,.matrix .src{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header data-region="header" data-role="global navigation" data-contents="brand, five surfaces, appearance, inspect" data-invariant="every surface reachable in one click; inspect never edits data">
+  <div class="brand">breaking archive <span>/ mock</span></div>
+  <nav aria-label="surfaces">
+    <button class="nav-btn" data-view="overview">overview</button>
+    <button class="nav-btn" data-view="results">results</button>
+    <button class="nav-btn" data-view="timeline">timeline</button>
+    <button class="nav-btn" data-view="battles">battles</button>
+    <button class="nav-btn" data-view="contribute">contribute</button>
+  </nav>
+  <div class="head-tools">
+    <button class="tool" id="appearance" aria-pressed="false">dark</button>
+    <button class="tool" id="inspect" aria-pressed="false">inspect</button>
+  </div>
+</header>
+
+<main>
+<!-- OVERVIEW -->
+<section class="view on" id="view-overview">
+  <div class="numeral-row" data-region="hero" data-role="archive scale" data-contents="events indexed, years spanned" data-invariant="both numerals derive from the data set, never typed by hand">
+    <div>
+      <div class="stat-num num" id="hero-events">0</div>
+      <div class="stat-label">events indexed</div>
+    </div>
+    <div>
+      <div class="stat-num num" id="hero-years">0</div>
+      <div class="stat-label">years of results</div>
+    </div>
+  </div>
+  <div class="note">an open record of breaking competitions. every result carries its source. every edit is reviewable.</div>
+  <div class="two-col">
+    <div data-region="coverage" data-role="worldwide coverage" data-contents="host regions and edition counts" data-invariant="counts are derived from recorded editions only; unrecorded regions stay absent">
+      <h2>where finals happened</h2>
+      <ul class="list" id="region-list"></ul>
+    </div>
+    <div data-region="recent" data-role="recent additions" data-contents="newest sourced results and pending links" data-invariant="a row never appears here without a source url">
+      <h2>latest changes</h2>
+      <ul class="list" id="recent-list"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="view-results">
+  <h2>results matrix</h2>
+  <div class="note">one row per edition. filter, then open a row for sources and linked battles.</div>
+  <div class="filters" data-region="filters" data-role="result filters" data-contents="search, event, category, year" data-invariant="filters narrow only; they never change the stored record">
+    <div class="field"><input id="search" type="search" placeholder="winner, crew, place" aria-label="search results"></div>
+    <div class="field">
+      <select id="filter-event" aria-label="filter by event"><option value="">all events</option></select>
+      <select id="filter-category" aria-label="filter by category"><option value="">all categories</option><option>crew</option><option>solo</option><option>b-girl</option></select>
+      <input id="filter-year" type="number" min="1990" max="2026" placeholder="year" aria-label="filter by year">
+    </div>
+    <div class="count" id="result-count"></div>
+  </div>
+  <table class="matrix" data-region="matrix" data-role="results matrix" data-contents="year, event, category, winner, runner-up, source, media" data-invariant="every row has a source; media count is zero until a link is contributed">
+    <thead><tr><th class="y">year</th><th class="ev">event</th><th class="cat">category</th><th>winner</th><th>runner-up</th><th>place</th><th class="src">source</th></tr></thead>
+    <tbody id="matrix-body"></tbody>
+  </table>
+</section>
+
+<!-- TIMELINE -->
+<section class="view" id="view-timeline">
+  <h2>first editions</h2>
+  <div class="note">the net, laid out in time. marks are founding years, not award years.</div>
+  <div class="rail" data-region="rail" data-role="timeline rail" data-contents="years 1990 to 2026 with founding marks" data-invariant="a mark exists only where a sourced founding year is recorded">
+    <div class="year mark">1990</div><div class="year">91</div><div class="year">92</div><div class="year">93</div><div class="year">94</div><div class="year">95</div><div class="year">96</div><div class="year">97</div><div class="year mark">98</div><div class="year">99</div><div class="year">00</div><div class="year mark">01</div><div class="year">02</div><div class="year">03</div><div class="year mark">04</div><div class="year">05</div><div class="year">06</div><div class="year mark">07</div><div class="year">08</div><div class="year">09</div><div class="year">10</div><div class="year">11</div><div class="year">12</div><div class="year">13</div><div class="year">14</div><div class="year">15</div><div class="year">16</div><div class="year">17</div><div class="year">18</div><div class="year">19</div><div class="year">20</div><div class="year">21</div><div class="year">22</div><div class="year">23</div><div class="year">24</div><div class="year">25</div><div class="year">26</div>
+  </div>
+  <div style="padding-top:var(--s6)" data-region="timeline-list" data-role="founding ledger" data-contents="event name, founding year, origin" data-invariant="origin is named only when a source states it">
+    <div class="event-line"><div class="name">battle of the year</div><div class="years">1990 — germany</div></div>
+    <div class="event-line"><div class="name">the notorious ibe</div><div class="years">1998 — netherlands</div></div>
+    <div class="event-line"><div class="name">chelles battle pro</div><div class="years">2001 — france</div></div>
+    <div class="event-line"><div class="name">red bull bc one</div><div class="years">2004 — switzerland</div></div>
+    <div class="event-line"><div class="name">r-16 korea</div><div class="years">2007 — south korea</div></div>
+    <div class="event-line"><div class="name">uk b-boy championships</div><div class="years">year not yet sourced</div></div>
+    <div class="event-line"><div class="name">freestyle session</div><div class="years">year not yet sourced</div></div>
+    <div class="event-line"><div class="name">wdsf world breaking championship</div><div class="years">year not yet sourced</div></div>
+  </div>
+</section>
+
+<!-- BATTLES -->
+<section class="view" id="view-battles">
+  <h2>battles</h2>
+  <div class="note">video links belong to an edition. none are invented here — each fixture states its status.</div>
+  <div data-region="media-list" data-role="battle video library" data-contents="title, edition, round, link status" data-invariant="an unsourced video is shown as pending, never as playable">
+    <div id="player"></div>
+    <ul class="list" id="media-list"></ul>
+  </div>
+</section>
+
+<!-- CONTRIBUTE -->
+<section class="view" id="view-contribute">
+  <h2>contribute a result</h2>
+  <div class="note">draft only in this mock. the real flow writes a record with a source url and opens it for review.</div>
+  <form class="form" id="draft-form" data-region="draft-form" data-role="contribution draft" data-contents="event, year, category, winner, runner-up, source url, video url" data-invariant="a draft without a source url cannot be submitted">
+    <div class="form-row"><label for="f-event">event</label><input id="f-event" required placeholder="battle of the year"></div>
+    <div class="form-row"><label for="f-year">year</label><input id="f-year" type="number" min="1990" max="2026" required placeholder="2005"></div>
+    <div class="form-row"><label for="f-category">category</label><input id="f-category" required placeholder="crew"></div>
+    <div class="form-row"><label for="f-winner">winner</label><input id="f-winner" required placeholder="last for one"></div>
+    <div class="form-row"><label for="f-source">source url</label><input id="f-source" type="url" required placeholder="https://"></div>
+    <div class="form-row"><label for="f-video">video url</label><input id="f-video" type="url" placeholder="https:// — optional"></div>
+    <div class="actions"><button class="btn btn-solid" type="submit">queue draft</button><button class="btn" type="reset">clear</button></div>
+  </form>
+  <div class="note" id="draft-status" role="status"></div>
+  <div class="two-col">
+    <div data-region="pending" data-role="pending changes" data-contents="open drafts with source links" data-invariant="pending rows are visible to everyone">
+      <h3>pending</h3>
+      <ul class="list"><li class="row"><div class="row-main"><div class="row-title">red bull bc one 2026 — world final</div><div class="row-meta">awaiting result · source: organizer page</div></div><div class="row-side">open</div></li></ul>
+    </div>
+    <div data-region="history" data-role="revision history" data-contents="change, author, date, diff" data-invariant="history is append-only; nothing is silently rewritten">
+      <h3>history</h3>
+      <ul class="list"><li class="row"><div class="row-main"><div class="row-title">boty 2025 placements added</div><div class="row-meta">contributor · 2026-11-27</div></div><div class="row-side">diff</div></li><li class="row"><div class="row-main"><div class="row-title">rbc1 2025 winner corrected</div><div class="row-meta">contributor · 2026-11-26</div></div><div class="row-side">diff</div></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL -->
+<section class="view" id="view-detail">
+  <button class="back" id="detail-back">← results</button>
+  <div class="detail-head" data-region="detail-head" data-role="event identity" data-contents="event name, founding year, category, source" data-invariant="the event record is the same object used by the results matrix">
+    <div>
+      <h2 id="detail-name"></h2>
+      <div class="caption muted" id="detail-meta"></div>
+    </div>
+    <div class="stat-num num" id="detail-count"></div>
+  </div>
+  <div class="detail-body">
+    <div data-region="detail-rows" data-role="edition ledger" data-contents="year, winner, runner-up, place, source" data-invariant="rows come from the shared data set; no second copy">
+      <ul class="list" id="detail-list"></ul>
+    </div>
+    <div data-region="detail-media" data-role="edition media" data-contents="battle video links for this event" data-invariant="only sourced links are playable">
+      <h3>battles</h3>
+      <ul class="list" id="detail-media-list"></ul>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<dl id="inspector" aria-live="polite">
+  <dt>region</dt><dd id="ins-role">—</dd>
+  <dt>contents</dt><dd id="ins-contents">—</dd>
+  <dt>invariant</dt><dd id="ins-invariant">—</dd>
+</dl>
+
+<script>
+const SRC = {
+  boty:'https://en.wikipedia.org/wiki/Battle_of_the_Year',
+  rbc1:'https://en.wikipedia.org/wiki/Red_Bull_BC_One',
+  ibc:'https://en.wikipedia.org/wiki/International_B-Boy_Championships'
+};
+const EVENTS = [
+  {id:'boty',name:'battle of the year',founded:1990,origin:'germany'},
+  {id:'ibe',name:'the notorious ibe',founded:1998,origin:'netherlands'},
+  {id:'chelles',name:'chelles battle pro',founded:2001,origin:'france'},
+  {id:'rbc1',name:'red bull bc one',founded:2004,origin:'switzerland'},
+  {id:'r16',name:'r-16 korea',founded:2007,origin:'south korea'},
+  {id:'ubc',name:'uk b-boy championships',founded:null,origin:null},
+  {id:'fss',name:'freestyle session',founded:null,origin:null},
+  {id:'wdsf',name:'wdsf world breaking championship',founded:null,origin:null}
+];
+const cam = (year, event, category, winner, runner, place, src, media=0) => ({year,event,category,winner,runner,place,src,media});
+const BOTY_CREW = [
+  [1990,'tdb','crazy force crew'],[1991,'battle squad','tdb'],[1992,'battle squad','second 2 none'],
+  [1993,'always rockin tuff','fresh force'],[1994,'vlinke vuesse','enemy squad'],[1995,'the family','enemy squad'],
+  [1996,'toys in effect','enemy squad'],[1997,'style elements','south side rockers'],[1998,'rock force','the family'],
+  [1999,'suicidal lifestyle','rock force'],[2000,'flying steps','waseda breakers'],[2001,'wanted','team ohh'],
+  [2002,'expression crew','vagabonds'],[2003,'pockémon','expression crew'],[2004,'gamblerz','fantastik armada'],
+  [2005,'last for one','ichigeki'],[2006,'vagabonds','last for one'],[2007,'extreme crew','turn phrase crew'],
+  [2008,'top 9','t.i.p. crew'],[2009,'gamblerz','top 9'],[2010,'jinjo crew','mortal combat'],
+  [2011,'vagabonds','battle born'],[2012,'vagabonds','flooriorz'],[2013,'fusion mc','the ruggeds'],
+  [2014,'predatorz','fusion mc'],[2015,'flooriorz','kienjuice'],[2016,'flooriorz','melting force'],
+  [2017,'flooriorz','vagabonds'],[2018,'jinjo crew','foundnation'],[2019,'last squad','artistreet'],
+  [2021,'jinjo crew','the ruggeds'],[2022,'the ruggeds','flooriorz'],[2023,'predatorz','flow xl'],
+  [2025,'the ruggeds','foundnation']
+].map(r=>cam(r[0],'boty','crew',r[1],r[2],'montpellier / international',SRC.boty));
+const BOTY_SOLO = [
+  [2009,'lilou','morris'],[2010,'thesis','alkolil'],[2011,'niek','vicious victor'],[2012,'niek','hill'],
+  [2013,'menno','thesis'],[2014,'alkolil','kleju'],[2015,'menno','alkolil'],[2016,'bruce almighty','nasso'],
+  [2017,'onel','mowgly'],[2018,'dany','beetle'],[2019,'zeku','pac pac'],[2023,'phil wizard','onton']
+].map(r=>cam(r[0],'boty','solo',r[1],r[2],'montpellier / international',SRC.boty));
+const BOTY_BGIRL = [
+  [2009,'shie-chan and narumi','—'],[2010,'ayumi and micchan','—'],[2011,'eri fenesis and yurie','—'],
+  [2012,'nao and nagi','—'],[2013,'kanami and myw','—'],[2014,'shie-chan and nagi','—'],
+  [2015,'ayane and noa','—'],[2016,'ayu and ami','—'],[2017,'yasmin and miju','—'],
+  [2018,'ayane','—'],[2019,'lil mami','—'],[2023,'ayumi and sarah bee','—']
+].map(r=>cam(r[0],'boty','b-girl',r[1],r[2],'international',SRC.boty));
+const RBC1 = [
+  [2004,'omar','might zulu kingz','biel, switzerland'],[2005,'lilou','pockemon','berlin, germany'],
+  [2006,'hong 10','drifterz','são paulo, brazil'],[2007,'ronnie','full force / super cr3w','johannesburg, south africa'],
+  [2008,'wing','jinjo','paris, france'],[2009,'lilou','pockemon','new york city, united states'],
+  [2010,'neguin','tsunami all-stars','tokyo, japan'],[2011,'roxrite','renegade rockers','moscow, russia'],
+  [2012,'mounir','vagabonds','rio de janeiro, brazil'],[2013,'hong 10','drifterz / 7 commandoz','seoul, south korea'],
+  [2014,'menno','hustle kidz','paris, france'],[2015,'victor','squadron / mf kidz','rome, italy'],
+  [2016,'issei','foundnation','nagoya, japan'],[2017,'menno','hustle kidz','amsterdam, netherlands'],
+  [2018,'lil zoo','lhiba king zoo','zurich, switzerland'],[2019,'menno','hustle kidz','mumbai, india'],
+  [2020,'shigekix','k.a.k.b.','salzburg, austria'],[2021,'amir','predatorz','gdańsk, poland'],
+  [2022,'victor','squadron / mf kidz','new york city, united states'],[2023,'hong 10','flow xl','paris, france'],
+  [2024,'menno','hustle kidz','rio de janeiro, brazil'],[2025,'issin','body carnival','tokyo, japan']
+].map(r=>cam(r[0],'rbc1','solo',r[1],r[2],r[3],SRC.rbc1));
+const RBC1_BGIRL = [
+  [2018,'ami','good foot crew','zurich, switzerland'],[2019,'kastet','3:16','mumbai, india'],
+  [2020,'kastet','3:16','salzburg, austria'],[2021,'logistx','underground flow','gdańsk, poland'],
+  [2022,'india','hustle kidz / heavyhitters','new york city, united states'],[2023,'ami','good foot crew','paris, france'],
+  [2024,'india','hustle kidz / heavyhitters','rio de janeiro, brazil'],[2025,'riko','one piece crew','tokyo, japan']
+].map(r=>cam(r[0],'rbc1','b-girl',r[1],r[2],r[3],SRC.rbc1));
+const IBC = [
+  [1996,'evo','—','international'],[1997,'evo','—','international'],[1998,'evo','—','international'],
+  [2001,'sonic','—','international'],[2002,'super g','—','international'],[2003,'ruen','—','international'],
+  [2004,'physicx','—','international'],[2005,'roxrite','—','international'],[2006,'mouse','—','international'],
+  [2007,'menno','—','international'],[2008,'kosto','—','international'],[2009,'morris','—','international'],
+  [2010,'flying buddha','—','international'],[2011,'morris','—','international'],[2012,'kareem','—','international'],
+  [2013,'menno','—','international'],[2014,'lilou','—','international'],[2015,'—','—','international'],
+  [2016,'sunni','—','international'],[2017,'sunni','—','international'],[2018,'—','—','international'],
+  [2019,'kid karam','—','international']
+].map(r=>cam(r[0],'ubc','solo',r[1],r[2],r[3],SRC.ibc));
+const RESULTS = [...BOTY_CREW,...BOTY_SOLO,...BOTY_BGIRL,...RBC1,...RBC1_BGIRL,...IBC]
+  .sort((a,b)=>b.year-a.year || a.event.localeCompare(b.event));
+const MEDIA = [
+  {title:'battle of the year 2005 — world final',edition:'boty · 2005',status:'link pending'},
+  {title:'battle of the year 2018 — world final',edition:'boty · 2018',status:'link pending'},
+  {title:'red bull bc one 2019 — world final',edition:'rbc1 · 2019',status:'link pending'},
+  {title:'red bull bc one 2023 — world final',edition:'rbc1 · 2023',status:'link pending'},
+  {title:'red bull bc one 2025 — world final',edition:'rbc1 · 2025',status:'link pending'}
+];
+const REGIONS = [['europe',10],['asia',5],['south america',3],['north america',2],['africa',1]];
+const byId = id => EVENTS.find(e=>e.id===id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function stats(){
+  document.getElementById('hero-events').textContent = EVENTS.length;
+  const years=RESULTS.map(r=>r.year);
+  document.getElementById('hero-years').textContent = Math.max(...years)-Math.min(...years)+1;
+  document.getElementById('region-list').innerHTML = REGIONS.map(([n,c])=>
+    `<li class="row" data-region="region-row" data-role="region" data-contents="${n}" data-invariant="count is derived from recorded editions"><div class="row-main"><div class="row-title">${n}</div></div><div class="stack"><div class="bar-track"><div class="bar-fill" style="width:${c*10}%"></div></div><div class="row-side num">${c}</div></div></li>`).join('');
+  document.getElementById('recent-list').innerHTML = RESULTS.slice(0,5).map(r=>
+    `<li class="row" data-region="recent-row" data-role="recent result" data-contents="${esc(r.winner)} ${r.year}" data-invariant="source url present"><div class="row-main"><div class="row-title">${esc(r.winner)} · ${r.year}</div><div class="row-meta">${esc(byId(r.event).name)}</div></div><div class="row-side">source</div></li>`).join('');
+  document.getElementById('filter-event').innerHTML = '<option value="">all events</option>'+EVENTS.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');
+}
+function renderMatrix(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const ev=document.getElementById('filter-event').value;
+  const cat=document.getElementById('filter-category').value;
+  const yr=document.getElementById('filter-year').value;
+  const rows=RESULTS.filter(r=>(!q||[r.winner,r.runner,r.place,r.year].join(' ').toLowerCase().includes(q))&&(!ev||r.event===ev)&&(!cat||r.category===cat)&&(!yr||String(r.year)===yr));
+  document.getElementById('result-count').textContent=`${rows.length} of ${RESULTS.length} records`;
+  document.getElementById('matrix-body').innerHTML=rows.map(r=>
+    `<tr data-id="${r.year}-${r.event}-${r.category}" data-region="result-row" data-role="result record" data-contents="${r.year} ${esc(r.winner)}" data-invariant="source url present in every record"><td class="y">${r.year}</td><td class="ev">${esc(byId(r.event).name)}</td><td class="cat"><span class="tag">${r.category}</span></td><td>${esc(r.winner)}</td><td>${esc(r.runner)}</td><td>${esc(r.place)}</td><td class="src"><a class="linkish" href="${r.src}" target="_blank" rel="noopener">source</a></td></tr>`).join('');
+  document.querySelectorAll('#matrix-body tr').forEach(tr=>tr.addEventListener('click',()=>{
+    const r=RESULTS.find(x=>`${x.year}-${x.event}-${x.category}`===tr.dataset.id);
+    if(r) showDetail(r.event);
+  }));
+}
+function renderMedia(){
+  document.getElementById('media-list').innerHTML=MEDIA.map((m,i)=>
+    `<li class="row" data-region="media-row" data-role="battle video" data-contents="${esc(m.title)}" data-invariant="pending links are never playable"><div class="row-main"><div class="row-title">${esc(m.title)}</div><div class="row-meta">${esc(m.edition)}</div></div><div class="row-side">${m.status}</div><button class="play" data-media="${i}" aria-label="link status for ${esc(m.title)}">↗</button></li>`).join('');
+  document.querySelectorAll('[data-media]').forEach(b=>b.addEventListener('click',()=>{
+    const m=MEDIA[+b.dataset.media];
+    document.getElementById('player').innerHTML=`<div class="player" data-region="player" data-role="link status" data-contents="${esc(m.title)}" data-invariant="no video id is invented in the mock">${esc(m.title)} — ${m.status}. contribute a source url to make this playable.</div>`;
+  }));
+}
+function showDetail(id){
+  const e=byId(id); if(!e) return;
+  const rows=RESULTS.filter(r=>r.event===id);
+  document.getElementById('detail-name').textContent=e.name;
+  document.getElementById('detail-meta').textContent=`founded ${e.founded??'not yet sourced'} · ${e.origin??'origin not yet sourced'}`;
+  document.getElementById('detail-count').textContent=rows.length;
+  document.getElementById('detail-list').innerHTML=rows.map(r=>
+    `<li class="row" data-region="detail-row" data-role="edition" data-contents="${r.year} ${esc(r.winner)}" data-invariant="source url present"><div class="row-main"><div class="row-title">${r.year} · ${esc(r.winner)}</div><div class="row-meta">${esc(r.runner)} · ${esc(r.place)}</div></div><div class="row-side"><a class="linkish" href="${r.src}" target="_blank" rel="noopener">source</a></div></li>`).join('');
+  document.getElementById('detail-media-list').innerHTML=MEDIA.filter(m=>m.edition.startsWith(id+' ·')).map(m=>
+    `<li class="row" data-region="detail-media-row" data-role="battle video" data-contents="${esc(m.title)}" data-invariant="pending links are never playable"><div class="row-main"><div class="row-title">${esc(m.title)}</div><div class="row-meta">${m.status}</div></div></li>`).join('')||'<li class="row"><div class="row-main"><div class="row-title muted">no links yet</div></div></li>';
+  go('detail');
+}
+function go(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+view));
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    if(view==='detail') b.removeAttribute('aria-current');
+    else b.setAttribute('aria-current',b.dataset.view===view?'page':'false');
+  });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+document.getElementById('detail-back').addEventListener('click',()=>go('results'));
+['search','filter-event','filter-category','filter-year'].forEach(id=>document.getElementById(id).addEventListener('input',renderMatrix));
+document.getElementById('appearance').addEventListener('click',e=>{
+  const on=document.documentElement.dataset.appearance==='dark';
+  document.documentElement.dataset.appearance=on?'light':'dark';
+  e.currentTarget.setAttribute('aria-pressed',String(!on));
+  e.currentTarget.textContent=on?'dark':'light';
+});
+document.getElementById('inspect').addEventListener('click',e=>{
+  const on=document.body.classList.toggle('inspect');
+  e.currentTarget.setAttribute('aria-pressed',String(on));
+});
+document.addEventListener('click',e=>{
+  if(!document.body.classList.contains('inspect')) return;
+  const r=e.target.closest('[data-region]'); if(!r) return;
+  document.getElementById('ins-role').textContent=r.dataset.role||'—';
+  document.getElementById('ins-contents').textContent=r.dataset.contents||'—';
+  document.getElementById('ins-invariant').textContent=r.dataset.invariant||'—';
+});
+document.getElementById('draft-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('draft-status').textContent='draft queued locally — this mock does not persist. source url present.';
+  e.currentTarget.reset();
+});
+stats();renderMatrix();renderMedia();
+</script>
+</body>
+</html>
