@@ -60,3 +60,13 @@ append-only. one dated entry per decision. supersession is a new entry.
 - results uses FlatList for native virtualization and `content-visibility: auto` on web rows, verified as computed style
 - design context in `.impeccable.md` fixes the bar: WCAG AA, Vercel-style contrast, Apple 44pt targets, IxF laws (Fitts, Jakob, feedback, recognition over recall)
 - known gaps, not claimed as passing: dark appearance is only in the mock, filter state is not in the URL, unsaved-draft navigation warning is not wired, and Dynamic Type scaling on native was not measured
+
+## 2026-11-27 — vercel deploy and github publish
+
+- api deployed to vercel as one esbuild-bundled function (source scripts/api-handler.ts, build scripts/build-api.mjs, libsql external); first builds failed on @breaking/db module resolution and on the Node req/res versus Web Request adapter, handler now answers both
+- vercel team senik project open-source-breaking-results created, ssoProtection cleared so the .vercel.app alias serves content without auth
+- working build dpl_7rYzWE6m8rm2vRSPu7M6pc3RMLoG served the alias via vercel alias set; stable url https://open-source-breaking-results-senik.vercel.app serving
+- live evidence: page 200, /api/health 200 {"status":"ok","results":108}, /api/stats 200 {events:9 results:108 years:36}, /api/results year=2025 200 {total:3}
+- code pushed to github.com/stussysenik/breaking-archive main, tip read back equal to local 3bc8c744b0ea54a7bb327f72a7f0fce05d755767
+- repo description set with live url; public visibility confirmed
+- gates re-run after deploy wiring: build 6/6, typecheck 10/10, tests 4/4 pass, boundary pass, ios/android/web exports pass

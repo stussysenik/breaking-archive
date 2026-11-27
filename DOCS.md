@@ -15,6 +15,7 @@
 - 2026-11-27 — slice 3: native export proof, boundary test, README, final verification — closed
 - 2026-11-27 — quality gate: WCAG AA contrast, keyboard semantics, 44px targets, virtualized results — closed
 - open: dark appearance in the app, filters in the URL, unsaved-draft guard, native Dynamic Type check
+- 2026-11-27 — vercel deploy: bundled api function live at https://open-source-breaking-results-senik.vercel.app, repo pushed and described — closed
 
 ## Review
 
