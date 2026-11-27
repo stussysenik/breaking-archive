@@ -70,3 +70,4 @@ append-only. one dated entry per decision. supersession is a new entry.
 - code pushed to github.com/stussysenik/breaking-archive main, tip read back equal to local 3bc8c744b0ea54a7bb327f72a7f0fce05d755767
 - repo description set with live url; public visibility confirmed
 - gates re-run after deploy wiring: build 6/6, typecheck 10/10, tests 4/4 pass, boundary pass, ios/android/web exports pass
+2026-11-27 — desktop sync: local work pushed to remote; tip verified against remote ref
