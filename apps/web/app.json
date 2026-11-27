@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "breaking archive",
+    "slug": "breaking-archive",
+    "scheme": "breaking",
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": ["expo-router"]
+  }
+}

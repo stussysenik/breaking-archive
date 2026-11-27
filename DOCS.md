@@ -10,6 +10,6 @@
 ## Tasks
 
 - 2026-11-27 — slice 0: contract, seed data, drizzle/libsql schema, hono routes — closed
-- 2026-11-27 — slice 1: expo scaffold, design tokens, uno css web layer, overview screen — open
+- 2026-11-27 — slice 1: expo scaffold, design tokens, uno css web layer, overview screen — closed
 - 2026-11-27 — slice 2: remaining five surfaces with typed client — open
 - 2026-11-27 — slice 3: native export proof, boundary test, README, final verification — open

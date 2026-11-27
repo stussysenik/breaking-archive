@@ -33,6 +33,7 @@ export const events: SeedEvent[] = [
   { id: 'chelles', name: 'chelles battle pro', founded: 2001, origin: 'france', sourceUrl: null },
   { id: 'rbc1', name: 'red bull bc one', founded: 2004, origin: 'switzerland', sourceUrl: rbc1 },
   { id: 'r16', name: 'r-16 korea', founded: 2007, origin: 'south korea', sourceUrl: null },
+  { id: 'ibc', name: 'international b-boy championships', founded: null, origin: null, sourceUrl: ibc },
   { id: 'ubc', name: 'uk b-boy championships', founded: null, origin: null, sourceUrl: null },
   { id: 'fss', name: 'freestyle session', founded: null, origin: null, sourceUrl: null },
   { id: 'wdsf', name: 'wdsf world breaking championship', founded: null, origin: null, sourceUrl: null },
@@ -109,7 +110,7 @@ export const results: SeedResult[] = [
   ...rows('boty', 'b-girl', 'international', boty, botyBgirl),
   ...placed('rbc1', 'solo', rbc1, rbc1Solo),
   ...placed('rbc1', 'b-girl', rbc1, rbc1Bgirl),
-  ...rows('ubc', 'solo', 'international', ibc, ibcRows),
+  ...rows('ibc', 'solo', 'international', ibc, ibcRows),
 ];
 
 export const media: SeedMedia[] = [

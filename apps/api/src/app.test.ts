@@ -15,7 +15,7 @@ test('stats derive from the seeded records', async () => {
   const response = await app.request('/api/stats');
   assert.equal(response.status, 200);
   const body = (await response.json()) as { events: number; results: number; years: number; regions: unknown[] };
-  assert.equal(body.events, 8);
+  assert.equal(body.events, 9);
   assert.equal(body.results, 108);
   assert.equal(body.years, 36);
   assert.equal(body.regions.length, 5);

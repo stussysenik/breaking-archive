@@ -31,3 +31,13 @@ append-only. one dated entry per decision. supersession is a new entry.
 - port 8787 was owned by an unrelated bun process, so api uses 8797; no other process was killed
 - verified: all seven routes over HTTP, filter, valid post 201, invalid post 400, and four node:test cases pass
 - typecheck green across contract, data, db and api
+
+## 2026-11-27 — slice 1: expo web surface
+
+- expo 58.1.0 + expo-router 58, tamagui 3.3.3, uno css 66.13.0 installed through pnpm workspaces and turbo
+- tamagui is the universal component system; uno css generates a web-only stylesheet from the same tokens in `@breaking/design`. `src/platform.ts` keeps className off native views.
+- tamagui's stock web config allows only shorthand style props; overridden to longhands for readable shared components, and documented in `apps/web/tamagui.config.ts`
+- source of the visual defect found in browser: tamagui treats `lineHeight` as a ratio, so `53` became `2968px` and pushed all content below the fold. changed to `0.95`; verified by screenshot at desktop and mobile width.
+- corrected a data attribution defect: international b-boy championships results were seeded under uk b-boy championships; now a separate event with its own source url
+- favicon added so the browser console has no error
+- verified: web at 1280×900 and 390×844 paints live api data, console clean, 4 api tests pass, boundary check passes, all 10 workspace typechecks pass

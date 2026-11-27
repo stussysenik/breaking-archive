@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM"],
+    "types": ["expo/types"],
+    "declaration": false,
+    "declarationMap": false,
+    "noEmit": true,
+    "paths": { "@/*": ["./*"] },
+    "baseUrl": "."
+  },
+  "include": ["app", "src", "*.ts"]
+}

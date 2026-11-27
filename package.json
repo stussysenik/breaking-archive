@@ -6,9 +6,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "turbo run dev",
-    "dev:web": "pnpm --filter @breaking/web dev",
-    "dev:api": "pnpm --filter @breaking/api dev",
+    "dev": "turbo run dev:css dev",
+    "dev:web": "turbo run dev:css dev --filter=@breaking/web",
+    "dev:api": "turbo run dev --filter=@breaking/api",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
