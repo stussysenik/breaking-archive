@@ -41,3 +41,22 @@ append-only. one dated entry per decision. supersession is a new entry.
 - corrected a data attribution defect: international b-boy championships results were seeded under uk b-boy championships; now a separate event with its own source url
 - favicon added so the browser console has no error
 - verified: web at 1280×900 and 390×844 paints live api data, console clean, 4 api tests pass, boundary check passes, all 10 workspace typechecks pass
+
+## 2026-11-27 — slice 2 and 3: all surfaces, exports, quality gate
+
+- results, timeline, battles, contribute and event detail ported onto the typed client; a sourced contribution was submitted through the browser form and appeared in pending changes with status pending
+- `pnpm dev` starts api on 8797 and web on 8081 with the css watcher; SIGINT on the web listener released 8081 (verified with lsof)
+- ios, android and static web bundles all export from expo 58
+- expo install --check flagged typescript 5.9.3; workspace moved to 6.0.3 and the deprecated `baseUrl` removed, now reports "Dependencies are up to date"
+- api default port changed from 8787 to 8797 after an unrelated process was found owning 8787; no other process was killed
+- design context recorded in `.impeccable.md` from the approved mock and design.md rather than re-interviewing the owner
+
+## 2026-11-27 — accessibility and UX quality gate
+
+- contrast measured in the browser: old muted #7f7f7f on #fcfcfc was 3.90:1 and failed WCAG AA; semantic roles now use #3d3d3d (10.9:1) and #5c5c5c (6.5:1), verified from computed styles
+- tamagui forwarded `accessibilityLabel` and `accessibilityRole` to the DOM on web and React rejected both; `src/platform.ts` now emits aria-label and role/aria-level on web and RN a11y props on native, console clean again
+- real `<button>` elements replace pressable boxes, all controls are at least 44px, a skip link is first in tab order with a visible 2px focus ring, inputs carry labels and correct inputMode, status text is aria-live polite
+- loading no longer shows a false zero; it reads loading… until the api answers
+- results uses FlatList for native virtualization and `content-visibility: auto` on web rows, verified as computed style
+- design context in `.impeccable.md` fixes the bar: WCAG AA, Vercel-style contrast, Apple 44pt targets, IxF laws (Fitts, Jakob, feedback, recognition over recall)
+- known gaps, not claimed as passing: dark appearance is only in the mock, filter state is not in the URL, unsaved-draft navigation warning is not wired, and Dynamic Type scaling on native was not measured

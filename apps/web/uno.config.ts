@@ -23,6 +23,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Ari
 .subtle{color:var(--text-subtle)}
 .lower{text-transform:lowercase}
 .hair{border-top:1px solid var(--border)}
+.archive-result-row{content-visibility:auto;contain-intrinsic-size:60px}
+.skip-link{position:absolute;left:8px;top:8px;z-index:100;transform:translateY(-200%)}
+.skip-link:focus{transform:none}
 :focus-visible{outline:2px solid var(--text);outline-offset:2px}
 `,
     },

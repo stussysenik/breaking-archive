@@ -9,4 +9,4 @@ export const databaseUrl =
   process.env.TURSO_DATABASE_URL ?? process.env.DATABASE_URL ?? 'file:./data/breaking.db';
 
 export const authToken = process.env.TURSO_AUTH_TOKEN;
-export const port = Number(process.env.API_PORT ?? 8787);
+export const port = Number(process.env.API_PORT ?? 8797);

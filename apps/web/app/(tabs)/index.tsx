@@ -26,14 +26,14 @@ export default function Overview() {
 
   return (
     <Shell>
-      {error ? <Notice>api unreachable — {error}. start it with pnpm dev:api</Notice> : null}
+      {error ? <Notice live>api unreachable — {error}. start it with pnpm dev:api</Notice> : null}
       <XStack gap={96} alignItems="flex-end" paddingBottom={48} borderBottomWidth={1} borderBottomColor={roles('light').borderStrong} flexWrap="wrap">
         <YStack>
-          <Numeral value={stats?.events ?? 0} />
+          {stats ? <Numeral value={stats.events} /> : <Caption>loading…</Caption>}
           <LabelText>events indexed</LabelText>
         </YStack>
         <YStack>
-          <Numeral value={stats?.years ?? 0} />
+          {stats ? <Numeral value={stats.years} /> : <Caption>loading…</Caption>}
           <LabelText>years of results</LabelText>
         </YStack>
       </XStack>
@@ -53,7 +53,7 @@ export default function Overview() {
         </YStack>
       </XStack>
       <Hair />
-      <Caption>{stats?.results ?? 0} sourced records · value derived from the api</Caption>
+      <Caption>{stats ? `${stats.results} sourced records · value derived from the api` : 'loading…'}</Caption>
     </Shell>
   );
 }

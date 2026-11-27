@@ -7,8 +7,7 @@
     "declaration": false,
     "declarationMap": false,
     "noEmit": true,
-    "paths": { "@/*": ["./*"] },
-    "baseUrl": "."
+    "paths": { "@/*": ["./*"] }
   },
   "include": ["app", "src", "*.ts"]
 }
