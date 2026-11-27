@@ -7,10 +7,32 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@breaking/api':
+        specifier: workspace:*
+        version: link:apps/api
+      '@breaking/contract':
+        specifier: workspace:*
+        version: link:packages/contract
+      '@breaking/data':
+        specifier: workspace:*
+        version: link:packages/data
+      '@breaking/db':
+        specifier: workspace:*
+        version: link:packages/db
+      '@hono/node-server':
+        specifier: 1.19.9
+        version: 1.19.9(hono@4.13.23)
+      libsql:
+        specifier: 0.5.29
+        version: 0.5.29
     devDependencies:
       '@types/node':
         specifier: 22.19.0
         version: 22.19.0
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
       turbo:
         specifier: 2.11.13
         version: 2.11.13

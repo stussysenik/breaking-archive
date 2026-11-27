@@ -11,3 +11,6 @@ apps/web/tamagui.generated.css
 .env
 .env.local
 .DS_Store
+.vercel
+api/index.js
+api/index.mjs

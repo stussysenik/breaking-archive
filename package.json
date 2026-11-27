@@ -14,8 +14,17 @@
     "test": "turbo run test",
     "boundary": "node scripts/check-boundaries.mjs"
   },
+  "dependencies": {
+    "@breaking/api": "workspace:*",
+    "@breaking/contract": "workspace:*",
+    "@breaking/data": "workspace:*",
+    "@breaking/db": "workspace:*",
+    "@hono/node-server": "1.19.9",
+    "libsql": "0.5.29"
+  },
   "devDependencies": {
     "@types/node": "22.19.0",
+    "esbuild": "^0.28.2",
     "turbo": "2.11.13",
     "typescript": "6.0.3"
   },
